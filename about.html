@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Sakshi Super Speciality Dental Clinic Bidar - Expert dental care with Dr. Nagesh Patil.">
+  <title>About - Sakshi Super Speciality Dental Clinic Bidar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js"></script>
+  <link rel="icon" href="Images/Home/Screenshot 2026-07-04 125533.png" type="image/png">
+</head>
+<body>
+<div id="preloader"><div class="preloader-spinner"></div></div>
+<div class="top-bar" id="top-bar"></div>
+<header class="site-header" id="site-header"></header>
+
+<!-- Inner Banner -->
+<section class="inner-banner" id="inner-banner"></section>
+
+<!-- About Content -->
+<section class="py-16 lg:py-20" id="about-content"></section>
+
+<!-- Why People Choose Us -->
+<section class="py-16 lg:py-20 bg-gray-50" id="why-choose-about"></section>
+
+<!-- Stats -->
+<section class="stats-section" id="stats-section"></section>
+
+<!-- Testimonials -->
+<section class="testimonials-section" id="testimonials-section"></section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<button class="scroll-to-top" id="scrollToTop"><i class="fa fa-angle-double-up"></i></button>
+<a href="https://wa.me/919483615068" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('fade-out'), 600);
+
+  // Top Bar + Header (reuse from index)
+  const currentPage = 'about.html';
+  document.getElementById('top-bar').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between">
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <span><i class="fas fa-phone-alt"></i> <a href="tel:${SITE.topBar.phone}">${SITE.topBar.phone}</a></span>
+        <span><i class="far fa-envelope"></i> <a href="mailto:${SITE.topBar.email}">${SITE.topBar.email}</a></span>
+        <span class="hidden lg:inline"><i class="fas fa-map-marker-alt"></i> ${SITE.topBar.address}</span>
+      </div>
+      <div class="social-icons flex gap-2">
+        <a href="${SITE.social.facebook}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="${SITE.social.twitter}" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="${SITE.social.youtube}" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="${SITE.social.instagram}" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>`;
+  document.getElementById('site-header').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+      <a href="index.html" class="logo py-2"><img src="${SITE.meta.logo}" alt="${SITE.meta.title}"></a>
+      <nav class="desktop-nav hidden lg:flex items-center">
+        ${SITE.nav.map(n => `<a href="${n.href}" class="${n.href === currentPage ? 'active' : ''}">${n.label}</a>`).join('')}
+      </nav>
+      <button class="mobile-menu-btn" onclick="document.getElementById('mobileNav').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      ${SITE.nav.map(n => `<a href="${n.href}" class="${n.href === currentPage ? 'active' : ''}">${n.label}</a>`).join('')}
+    </div>`;
+
+  // Banner
+  document.getElementById('inner-banner').innerHTML = `
+    <h1>${SITE.aboutPage.bannerTitle}</h1>
+    <div class="breadcrumb"><a href="index.html">Home</a> <span> / ${SITE.aboutPage.bannerTitle}</span></div>`;
+
+  // About Content
+  document.getElementById('about-content').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="animate-on-scroll">
+        <h1 style="font-family: var(--font-heading); font-size: 32px;">${SITE.aboutDoctor.title}</h1>
+        <p class="mt-4 text-gray-600 leading-relaxed" style="text-align: justify; white-space: pre-line;">${SITE.aboutDoctor.paragraph}</p>
+        <a href="contact.html" class="btn-primary mt-6 inline-block">${SITE.aboutDoctor.btnText}</a>
+      </div>
+      <div class="text-center animate-on-scroll">
+        <img src="${SITE.aboutPage.image}" alt="About" class="rounded-lg shadow-lg mx-auto">
+      </div>
+    </div>`;
+
+  // Why People Choose Us (Accordion)
+  document.getElementById('why-choose-about').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="section-heading mb-10">
+        <h2>Why People Choose Us</h2>
+      </div>
+      <div class="max-w-3xl mx-auto">
+        ${SITE.aboutPage.whyChooseAccordion.map((item, i) => `
+          <div class="faq-item ${item.open ? 'open' : ''}">
+            <div class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+              ${item.title} <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer"><p>${item.text}</p></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+
+  // Stats
+  document.getElementById('stats-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+      ${SITE.stats.map(s => `
+        <div class="stat-item animate-on-scroll">
+          <img src="${s.icon}" alt="${s.label}">
+          <div class="stat-number" data-count="${s.value}">0</div>
+          <p>${s.label}</p>
+        </div>
+      `).join('')}
+    </div>`;
+
+  // Testimonials
+  let testiIdx = 0;
+  const renderT = () => {
+    const t = SITE.testimonials[testiIdx];
+    return `<div class="max-w-4xl mx-auto px-4"><div class="testimonial-card">
+      <img src="${t.image}" alt="${t.name}" class="testimonial-img">
+      <p>${t.text}</p><div class="testimonial-name">${t.name}</div><div class="testimonial-role">${t.role}</div>
+    </div><div class="testimonial-nav"><button onclick="changeT(-1)"><i class="fa fa-angle-left"></i></button><button onclick="changeT(1)"><i class="fa fa-angle-right"></i></button></div></div>`;
+  };
+  document.getElementById('testimonials-section').innerHTML = renderT();
+  window.changeT = (d) => { testiIdx = (testiIdx + d + SITE.testimonials.length) % SITE.testimonials.length; document.getElementById('testimonials-section').innerHTML = renderT(); };
+  setInterval(() => window.changeT(1), 5000);
+
+  renderFooter();
+  initScrollAnimations();
+  initCounters();
+  initScrollToTop();
+});
+
+function renderFooter() {
+  document.getElementById('site-footer').innerHTML = `
+    <div class="footer-newsletter"><div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+      <div class="footer-social-bar"><span>Follow Us</span>
+        <a href="${SITE.social.facebook}" target="_blank"><i class="fa fa-facebook-f"></i></a>
+        <a href="${SITE.social.twitter}" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="${SITE.social.youtube}" target="_blank"><i class="fa fa-youtube"></i></a>
+        <a href="${SITE.social.instagram}" target="_blank"><i class="fa fa-instagram"></i></a>
+      </div>
+      <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+        <h4 class="newsletter-title whitespace-nowrap">${SITE.footer.newsletter.title}</h4>
+        <div class="newsletter-form w-full"><input type="email" placeholder="${SITE.footer.newsletter.placeholder}"><button class="subscribe-btn">${SITE.footer.newsletter.btnText}</button></div>
+      </div>
+    </div></div>
+    <div class="footer-top"><div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="footer-widget"><div class="mb-4"><a href="index.html"><img src="${SITE.footer.logo}" alt="Logo" style="max-width:200px;"></a></div><p>${SITE.footer.about}</p>
+        <ul class="contact-info mt-4" style="list-style:none;padding:0;">
+          <li style="padding-left:30px;position:relative;"><i class="fas fa-map-marker-alt" style="position:absolute;left:0;top:8px;color:var(--secondary);"></i>${SITE.meta.address}</li>
+          <li style="padding-left:30px;position:relative;"><i class="fas fa-phone" style="position:absolute;left:0;top:8px;color:var(--secondary);"></i><a href="tel:${SITE.meta.phone}">${SITE.meta.phone}</a></li>
+          <li style="padding-left:30px;position:relative;"><i class="far fa-envelope" style="position:absolute;left:0;top:8px;color:var(--secondary);"></i><a href="mailto:${SITE.meta.email}">${SITE.meta.email}</a></li>
+        </ul></div>
+      <div class="footer-widget"><h3>Services</h3><ul>${SITE.footer.services.map(s=>`<li><a href="${s.link}">${s.label}</a></li>`).join('')}</ul></div>
+      <div class="footer-widget"><h3>Quick Links</h3><ul>${SITE.footer.quickLinks.map(l=>`<li><a href="${l.link}">${l.label}</a></li>`).join('')}</ul></div>
+      <div class="footer-widget"><h3>Opening Hours</h3><ul class="opening-hours">${SITE.footer.openingHours.map(h=>`<li><span>${h.day}</span><span class="${h.closed?'closed':''}">${h.time}</span></li>`).join('')}</ul></div>
+    </div></div>
+    <div class="footer-bottom"><div class="max-w-7xl mx-auto px-4">${SITE.footer.copyright}</div></div>`;
+}
+function initScrollAnimations(){const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');o.unobserve(e.target)}})},{threshold:0.15});document.querySelectorAll('.animate-on-scroll,.animate-left,.animate-right').forEach(e=>o.observe(e))}
+function initCounters(){const o=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting){const el=e.target,t=parseInt(el.dataset.count);let c=0;const inc=t/60;const timer=setInterval(()=>{c+=inc;if(c>=t){c=t;clearInterval(timer)}el.textContent=Math.floor(c)},30);o.unobserve(el)}})},{threshold:0.5});document.querySelectorAll('.stat-number').forEach(e=>o.observe(e))}
+function initScrollToTop(){const b=document.getElementById('scrollToTop');window.addEventListener('scroll',()=>b.classList.toggle('visible',window.scrollY>400));b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}))}
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sakshi Super Speciality Dental Clinic Bidar">
+  <title>Clear Aligners / Invisible Braces - Sakshi Super Speciality Dental Clinic Bidar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js"></script>
+  <script src="shared.js"></script>
+  <link rel="icon" href="Images/Home/Screenshot 2026-07-04 125533.png" type="image/png">
+</head>
+<body>
+<div id="preloader"><div class="preloader-spinner"></div></div>
+<div class="top-bar" id="top-bar"></div>
+<header class="site-header" id="site-header"></header>
+<section class="inner-banner" id="inner-banner"></section>
+
+<section class="py-16 lg:py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-3 gap-12">
+    <!-- Main Content -->
+    <div class="lg:col-span-2 bg-white p-8 rounded shadow-sm">
+      <img src="Images/Services/Clear-2.webp" alt="Clear Aligners / Invisible Braces" class="w-full h-auto rounded mb-6">
+      <h2 class="text-3xl font-bold mb-6 text-gray-800 font-heading">Clear Aligners / Invisible Braces</h2>
+      <div class="prose max-w-none text-gray-600 service-content">
+        <p style="text-align: justify;"><strong>Clear Aligners / Invisible Braces in Bidar – Straighten Your Smile Discreetly</strong><br />
+Clear aligners, also known as invisible braces, are a modern orthodontic solution for straightening teeth without the discomfort or visibility of traditional metal braces. Made from smooth, transparent plastic, aligners fit snugly over your teeth and gently move them into their ideal position over time.</p>
+<p style="text-align: justify;">At Sakshi Super Specialty Dental Clinic, Bidar, we offer custom-designed clear aligners that are comfortable, removable, and practically invisible—perfect for patients who want a straighter smile without affecting their daily lifestyle or confidence.</p>
+<p style="text-align: justify;"><strong>Why Choose Clear Aligners?</strong><br />
+1. Nearly Invisible – No metal brackets or wires.<br />
+2. Removable – Eat, drink, brush, and floss normally.<br />
+3. Comfortable – Smooth edges reduce irritation to gums and cheeks.<br />
+4. Hygienic – Easy to clean and maintain.<br />
+5. Fewer Clinic Visits – No frequent wire adjustments.</p>
+<p style="text-align: justify;"><strong>How Our Clear Aligner Treatment Works</strong><br />
+1. Consultation &amp; Smile Assessment – We examine your teeth and discuss your goals.<br />
+2. 3D Digital Scanning – Precise scans are taken to design your custom aligners.<br />
+3. Personalized Treatment Plan – You receive a series of aligners, each worn for 1–2 weeks.<br />
+4. Progress Monitoring – Periodic check-ups ensure your teeth are moving as planned.<br />
+5. Retainers – After completion, retainers are provided to maintain your new smile.</p>
+<p style="text-align: justify;"><strong>Who Can Benefit from Clear Aligners?</strong><br />
+<strong>Clear aligners are ideal for treating:</strong><br />
+1. Crowded teeth<br />
+2.Gaps between teeth<br />
+3. Overbite, underbite, or crossbite<br />
+4. Mild to moderate teeth misalignment</p>
+<p style="text-align: justify;"><strong>Discreetly achieve a confident, beautiful smile with clear aligners.</strong><br />
+Visit Sakshi Super Specialty Dental Clinic, Bidar for your personalized invisible braces consultation and start your journey to perfectly aligned teeth—without metal braces.</p>
+      </div>
+    </div>
+    
+    <!-- Sidebar -->
+    <div class="lg:col-span-1">
+      <div class="bg-gray-100 p-6 rounded shadow-sm mb-8">
+        <h3 class="text-xl font-bold mb-4 border-l-4 border-blue-600 pl-3">Our Dental Services</h3>
+        <ul class="space-y-3" id="service-sidebar-menu">
+          <!-- Will be injected by JS -->
+        </ul>
+      </div>
+      
+      <div class="bg-blue-600 text-white p-8 rounded shadow-sm text-center">
+        <i class="fas fa-phone-alt text-4xl mb-4"></i>
+        <h3 class="text-2xl font-bold mb-2">Emergency Case</h3>
+        <p class="mb-4">Contact us for any dental emergencies.</p>
+        <a href="tel:+919483615068" class="inline-block bg-white text-blue-600 font-bold py-2 px-6 rounded hover:bg-gray-100 transition duration-300">
+          +91 9483615068
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<button class="scroll-to-top" id="scrollToTop"><i class="fa fa-angle-double-up"></i></button>
+<a href="https://wa.me/919483615068" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('clear-aligners.html');
+  
+  // Inject banner title
+  const banner = document.getElementById('inner-banner');
+  if (banner) {
+     banner.innerHTML = `<div class="max-w-7xl mx-auto px-4 relative z-10 text-center">
+       <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">${'Clear Aligners / Invisible Braces'}</h1>
+       <div class="text-white/80 font-medium">
+         <a href="index.html" class="hover:text-white transition-colors">Home</a>
+         <span class="mx-2">&gt;</span>
+         <span>Departments</span>
+         <span class="mx-2">&gt;</span>
+         <span class="text-white">${'Clear Aligners / Invisible Braces'}</span>
+       </div>
+     </div>`;
+  }
+  
+  // Render sidebar
+  const sidebar = document.getElementById('service-sidebar-menu');
+  if (sidebar && window.siteContent && window.siteContent.servicesPage && window.siteContent.servicesPage.items) {
+    const services = window.siteContent.servicesPage.items;
+    services.forEach(service => {
+       const li = document.createElement('li');
+       const a = document.createElement('a');
+       const link = service.link;
+       a.href = link;
+       a.className = "block px-4 py-3 bg-white hover:bg-blue-600 hover:text-white rounded transition duration-300 shadow-sm border border-gray-100";
+       a.innerHTML = '<i class="fas fa-angle-right mr-2"></i>' + service.title;
+       
+       if ('clear-aligners.html' === link) {
+         a.classList.add('bg-blue-600', 'text-white');
+         a.classList.remove('bg-white', 'text-gray-600');
+       } else {
+         a.classList.add('text-gray-600');
+       }
+       
+       li.appendChild(a);
+       sidebar.appendChild(li);
+    });
+  }
+});
+</script>
+</body>
+</html>

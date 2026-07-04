@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Contact Sakshi Super Speciality Dental Clinic Bidar - Book appointments, get directions, and reach out.">
+  <title>Contact - Sakshi Super Speciality Dental Clinic Bidar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js"></script>
+  <script src="shared.js"></script>
+  <link rel="icon" href="Images/Home/Screenshot 2026-07-04 125533.png" type="image/png">
+</head>
+
+<body>
+  <div id="preloader">
+    <div class="preloader-spinner"></div>
+  </div>
+  <div class="top-bar" id="top-bar"></div>
+  <header class="site-header" id="site-header"></header>
+  <section class="inner-banner" id="inner-banner"></section>
+
+  <!-- Contact Info Cards -->
+  <section class="py-16 lg:py-20" id="contact-section"></section>
+
+  <!-- Map -->
+  <section class="pb-16" id="map-section"></section>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <button class="scroll-to-top" id="scrollToTop"><i class="fa fa-angle-double-up"></i></button>
+  <a href="https://wa.me/919483615068" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initPage('contact.html');
+
+      document.getElementById('contact-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4">
+      <!-- Contact Info Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="contact-info-box text-center animate-on-scroll">
+          <i class="fas fa-map-marker-alt"></i>
+          <h4>Our Location</h4>
+          <p>${SITE.meta.address}</p>
+        </div>
+        <div class="contact-info-box text-center animate-on-scroll">
+          <i class="fas fa-phone"></i>
+          <h4>Phone Number</h4>
+          <p><a href="tel:${SITE.meta.phone}">${SITE.meta.phone}</a></p>
+        </div>
+        <div class="contact-info-box text-center animate-on-scroll">
+          <i class="far fa-envelope"></i>
+          <h4>Email Address</h4>
+          <p><a href="mailto:${SITE.meta.email}">${SITE.meta.email}</a></p>
+        </div>
+      </div>
+
+      <!-- Contact Form + Info -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div class="animate-left">
+          <h2 style="font-family: var(--font-heading);" class="mb-6">Send Us a Message</h2>
+          <form class="contact-form" action="https://formsubmit.co/sakshidentalclinic16@gmail.com" method="POST">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="text" name="Name" placeholder="Your Name *" required>
+              <input type="email" name="Email" placeholder="Your Email *" required>
+            </div>
+            <input type="text" name="Subject" placeholder="Subject">
+            <input type="tel" name="Phone" placeholder="Phone Number">
+            <textarea name="Message" placeholder="Your Message *" required></textarea>
+            <button type="submit" class="submit-btn">Send Message</button>
+          </form>
+        </div>
+        <div class="animate-right">
+          <h2 style="font-family: var(--font-heading);" class="mb-6">Opening Hours</h2>
+          <div class="bg-gray-50 p-6 rounded-lg mb-6">
+            <ul style="list-style:none; padding:0;">
+              ${SITE.footer.openingHours.map(h => `
+                <li class="flex justify-between py-3 border-b border-gray-200 text-sm">
+                  <span class="font-medium">${h.day}</span>
+                  <span class="${h.closed ? 'text-red-500 font-medium' : ''}">${h.time}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="bg-gray-50 p-6 rounded-lg">
+            <h4 class="font-bold mb-3" style="font-family: var(--font-heading);">Emergency Contact</h4>
+            <p class="text-gray-600 mb-2"><i class="fas fa-phone mr-2" style="color: var(--primary);"></i> <a href="tel:${SITE.meta.phone}" style="color: var(--primary); font-weight: 600;">${SITE.meta.phone}</a></p>
+            <p class="text-gray-600"><i class="far fa-envelope mr-2" style="color: var(--primary);"></i> <a href="mailto:${SITE.meta.email}" style="color: var(--primary);">${SITE.meta.email}</a></p>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+      document.getElementById('map-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3796.3048115775123!2d77.5182572!3d17.917931600000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcec7e48908e3ed%3A0xfaed1aa873b13df3!2sSakshi%20Super%20Specialty%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1783147801404!5m2!1sen!2sin" width="800" height="600" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>`;
+
+      initScrollAnimations();
+    });
+  </script>
+</body>
+
+</html>

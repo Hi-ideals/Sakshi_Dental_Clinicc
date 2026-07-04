@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gallery - Sakshi Super Speciality Dental Clinic Bidar dental treatment photos.">
+  <title>Gallery - Sakshi Super Speciality Dental Clinic Bidar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js"></script>
+  <script src="shared.js"></script>
+  <link rel="icon" href="Images/Home/Screenshot 2026-07-04 125533.png" type="image/png">
+</head>
+<body>
+<div id="preloader"><div class="preloader-spinner"></div></div>
+<div class="top-bar" id="top-bar"></div>
+<header class="site-header" id="site-header"></header>
+<section class="inner-banner" id="inner-banner"></section>
+
+<section class="py-16 lg:py-20" id="gallery-section"></section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<button class="scroll-to-top" id="scrollToTop"><i class="fa fa-angle-double-up"></i></button>
+<a href="https://wa.me/919483615068" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="close-lightbox" id="closeLightbox">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="fa fa-angle-left"></i></button>
+  <img src="" alt="Gallery Image" id="lightboxImg">
+  <button class="lb-nav lb-next" id="lbNext"><i class="fa fa-angle-right"></i></button>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('gallery.html');
+
+  let activeFilter = 'All';
+  let lightboxImages = [];
+  let lightboxIdx = 0;
+
+  function renderGallery() {
+    const filtered = activeFilter === 'All' ? SITE.galleryPage.images : SITE.galleryPage.images.filter(img => img.category === activeFilter);
+    lightboxImages = filtered;
+
+    document.getElementById('gallery-section').innerHTML = `
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="section-heading mb-8">
+          <h2>${SITE.galleryPage.bannerTitle}</h2>
+        </div>
+        <div class="gallery-filters">
+          ${SITE.galleryPage.categories.map(c => `
+            <button class="${c === activeFilter ? 'active' : ''}" onclick="filterGallery('${c}')">${c}</button>
+          `).join('')}
+        </div>
+        <div class="gallery-grid">
+          ${filtered.map((img, i) => `
+            <div class="gallery-item" onclick="openLightbox(${i})">
+              <img src="${img.src}" alt="${img.category}" loading="lazy">
+              <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+            </div>
+          `).join('')}
+        </div>
+      </div>`;
+  }
+
+  window.filterGallery = (cat) => {
+    activeFilter = cat;
+    renderGallery();
+  };
+
+  window.openLightbox = (idx) => {
+    lightboxIdx = idx;
+    document.getElementById('lightboxImg').src = lightboxImages[idx].src;
+    document.getElementById('lightbox').classList.add('open');
+  };
+
+  document.getElementById('closeLightbox').onclick = () => document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lbPrev').onclick = () => {
+    lightboxIdx = (lightboxIdx - 1 + lightboxImages.length) % lightboxImages.length;
+    document.getElementById('lightboxImg').src = lightboxImages[lightboxIdx].src;
+  };
+  document.getElementById('lbNext').onclick = () => {
+    lightboxIdx = (lightboxIdx + 1) % lightboxImages.length;
+    document.getElementById('lightboxImg').src = lightboxImages[lightboxIdx].src;
+  };
+  document.getElementById('lightbox').onclick = (e) => {
+    if (e.target === document.getElementById('lightbox')) document.getElementById('lightbox').classList.remove('open');
+  };
+
+  renderGallery();
+  initScrollAnimations();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sakshi Super Speciality Dental Clinic Bidar - Expert dental care with modern technology, experienced doctors, and affordable treatments.">
+  <title>Sakshi Super Speciality Dental Clinic Bidar</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Content Data -->
+  <script src="content.js"></script>
+  <link rel="icon" href="Images/Home/Screenshot 2026-07-04 125533.png" type="image/png">
+</head>
+<body>
+
+<!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-spinner"></div>
+</div>
+
+<!-- Top Bar -->
+<div class="top-bar" id="top-bar"></div>
+
+<!-- Header -->
+<header class="site-header" id="site-header"></header>
+
+<!-- Hero Slider -->
+<section class="hero-slider" id="hero-slider"></section>
+
+<!-- Info Bar -->
+<section class="bg-white shadow-md relative z-10" id="info-bar"></section>
+
+<!-- Welcome Section -->
+<section class="welcome-section py-16 lg:py-20" id="welcome-section"></section>
+
+<!-- Services Section -->
+<section class="py-16 lg:py-20" id="services-section" style="background: #0d1b3e;"></section>
+
+<!-- Choose Best Section -->
+<section class="choose-best-section py-16 lg:py-20" id="choose-best-section"></section>
+
+<!-- Trusted Experts Section -->
+<section class="py-16 lg:py-20" id="trusted-experts-section"></section>
+
+<!-- Why Choose Us + Appointment Section -->
+<section class="appointment-section py-16 lg:py-20" id="appointment-section"></section>
+
+<!-- About Doctor Section -->
+<section class="py-16 lg:py-20 bg-gray-50" id="about-doctor-section"></section>
+
+<!-- CTA Banner -->
+<section class="cta-banner" id="cta-banner"></section>
+
+<!-- Working Process Section -->
+<section class="py-16 lg:py-20" id="working-process-section"></section>
+
+<!-- Testimonials Section -->
+<section class="testimonials-section" id="testimonials-section"></section>
+
+<!-- Stats Section -->
+<section class="stats-section" id="stats-section"></section>
+
+<!-- Footer -->
+<footer class="site-footer" id="site-footer"></footer>
+
+<!-- Scroll to Top -->
+<button class="scroll-to-top" id="scrollToTop"><i class="fa fa-angle-double-up"></i></button>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/919483615068" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="close-lightbox" id="closeLightbox">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev"><i class="fa fa-angle-left"></i></button>
+  <img src="" alt="Gallery Image" id="lightboxImg">
+  <button class="lb-nav lb-next" id="lbNext"><i class="fa fa-angle-right"></i></button>
+</div>
+
+<script>
+// ============================================================
+// RENDER ENGINE — Builds all sections from content.js (SITE)
+// ============================================================
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  // ── Preloader ──────────────────────────────────────────────
+  setTimeout(() => {
+    document.getElementById('preloader').classList.add('fade-out');
+  }, 600);
+
+  // ── Top Bar ────────────────────────────────────────────────
+  document.getElementById('top-bar').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap items-center justify-between">
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <span><i class="fas fa-phone-alt"></i> <a href="tel:${SITE.topBar.phone}">${SITE.topBar.phone}</a></span>
+        <span><i class="far fa-envelope"></i> <a href="mailto:${SITE.topBar.email}">${SITE.topBar.email}</a></span>
+        <span class="hidden lg:inline"><i class="fas fa-map-marker-alt"></i> ${SITE.topBar.address}</span>
+      </div>
+      <div class="social-icons flex gap-2">
+        <a href="${SITE.social.facebook}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="${SITE.social.twitter}" target="_blank"><i class="fab fa-x-twitter"></i></a>
+        <a href="${SITE.social.youtube}" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="${SITE.social.instagram}" target="_blank"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  `;
+
+  // ── Header ─────────────────────────────────────────────────
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  const navHtml = SITE.nav.map(n =>
+    `<a href="${n.href}" class="${(n.href === currentPage || (currentPage === '' && n.href === 'index.html')) ? 'active' : ''}">${n.label}</a>`
+  ).join('');
+
+  document.getElementById('site-header').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+      <a href="index.html" class="logo py-2">
+        <img src="${SITE.meta.logo}" alt="${SITE.meta.title}">
+      </a>
+      <nav class="desktop-nav hidden lg:flex items-center">
+        ${navHtml}
+      </nav>
+      <button class="mobile-menu-btn" onclick="document.getElementById('mobileNav').classList.toggle('open')">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      ${SITE.nav.map(n => `<a href="${n.href}" class="${n.href === currentPage ? 'active' : ''}">${n.label}</a>`).join('')}
+    </div>
+  `;
+
+  // ── Hero Slider ────────────────────────────────────────────
+  const sliderEl = document.getElementById('hero-slider');
+  let slideIdx = 0;
+  sliderEl.innerHTML = `
+    ${SITE.heroSlides.map((s, i) => `
+      <div class="hero-slide ${i === 0 ? 'active' : ''}" style="background-image: url('${s.image}');">
+        <div class="overlay"></div>
+        <div class="max-w-7xl mx-auto px-4 h-full relative flex items-center">
+          <div class="slide-content">
+            <p class="slide-subtitle-top">Welcome to</p>
+            <h1 class="slide-title">${s.title === "Dental Treatments" ? "Sakshi Super Speciality<br>Dental Clinic" : s.title}</h1>
+            <p class="slide-subtitle">Delivering expert dental care with the latest technology<br>and a patient-first approach for healthy, confident smiles.</p>
+            <a href="${s.btnLink}" class="slide-btn">${s.btnText} <i class="fas fa-angle-right ml-2"></i></a>
+          </div>
+          <img src="Images/Home/drnagesh.webp" alt="Doctor" class="hero-doctor-img hidden lg:block">
+        </div>
+      </div>
+    `).join('')}
+    <button class="slider-nav prev" onclick="changeSlide(-1)"><i class="fa fa-angle-left"></i></button>
+    <button class="slider-nav next" onclick="changeSlide(1)"><i class="fa fa-angle-right"></i></button>
+  `;
+
+  window.changeSlide = (dir) => {
+    const slides = document.querySelectorAll('.hero-slide');
+    slides[slideIdx].classList.remove('active');
+    slideIdx = (slideIdx + dir + slides.length) % slides.length;
+    slides[slideIdx].classList.add('active');
+  };
+  setInterval(() => window.changeSlide(1), 5000);
+
+  // ── Info Bar ───────────────────────────────────────────────
+  document.getElementById('info-bar').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-0 divide-x divide-gray-200">
+      ${SITE.infoBar.map(item => `
+        <div class="info-bar-item">
+          <img src="${item.icon}" alt="${item.title}">
+          <div>
+            <h3>${item.title}</h3>
+            <p>${item.text}</p>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // ── Welcome Section ────────────────────────────────────────
+  document.getElementById('welcome-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="welcome-text animate-on-scroll">
+        <h1>${SITE.welcome.title}</h1>
+        <p>${SITE.welcome.paragraph}</p>
+        <a href="${SITE.welcome.btnLink}" class="btn-primary">${SITE.welcome.btnText}</a>
+      </div>
+      <div class="video-container animate-on-scroll">
+        <video id="welcomeVideo" poster="${SITE.welcome.videoPoster}" preload="metadata">
+          <source src="${SITE.welcome.video}" type="video/mp4">
+        </video>
+        <div class="video-play-btn" id="videoPlayBtn" onclick="toggleVideo()">
+          <i class="fas fa-play"></i>
+        </div>
+      </div>
+    </div>
+  `;
+
+  window.toggleVideo = () => {
+    const video = document.getElementById('welcomeVideo');
+    const btn = document.getElementById('videoPlayBtn');
+    if (video.paused) {
+      video.play();
+      btn.style.display = 'none';
+      video.controls = true;
+    } else {
+      video.pause();
+      btn.style.display = 'flex';
+      video.controls = false;
+    }
+  };
+
+  // ── Services Section ───────────────────────────────────────
+  document.getElementById('services-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="animate-on-scroll">
+        <img src="${SITE.services.doctorImage}" alt="Dr. Nagesh Patil" class="rounded-lg max-w-sm mx-auto lg:mx-0" style="max-height: 500px;">
+      </div>
+      <div>
+        <div class="mb-8 animate-on-scroll">
+          <p class="text-white opacity-70 uppercase tracking-widest text-sm mb-2">${SITE.services.subtitle}</p>
+          <h2 class="text-white text-3xl font-bold" style="font-family: var(--font-heading);">${SITE.services.title}</h2>
+          <div class="w-12 h-0.5 bg-white mt-3"></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          ${SITE.services.items.map(s => `
+            <div class="service-box animate-on-scroll">
+              <img src="${s.iconWhite}" alt="${s.label}">
+              <p><a href="${s.link}">${s.label}</a></p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  // ── Choose Best Section ────────────────────────────────────
+  document.getElementById('choose-best-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="animate-left">
+        <h2 style="font-family: var(--font-heading);">${SITE.chooseBest.heading}</h2>
+        <p class="mt-3 mb-6 text-gray-600">${SITE.chooseBest.paragraph}</p>
+        <div>
+          ${SITE.chooseBest.checklist.map(c => `<div class="checklist-item">${c}</div>`).join('')}
+        </div>
+      </div>
+      <div class="animate-right">
+        <img src="${SITE.chooseBest.image}" alt="Trust" class="rounded-lg shadow-lg w-full">
+      </div>
+    </div>
+  `;
+
+  // ── Trusted Experts Section ────────────────────────────────
+  document.getElementById('trusted-experts-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-0 grid grid-cols-1 lg:grid-cols-2 gap-0 items-stretch">
+      <div class="animate-on-scroll">
+        <img src="${SITE.trustedExperts.image}" alt="Trusted Experts" class="w-full h-full object-cover">
+      </div>
+      <div class="px-8 lg:px-16 py-12 flex flex-col justify-center animate-right">
+        <h2 class="text-2xl lg:text-3xl font-bold mb-4" style="font-family: var(--font-heading);">${SITE.trustedExperts.heading}</h2>
+        <p class="text-gray-600 mb-8">${SITE.trustedExperts.paragraph}</p>
+        ${SITE.trustedExperts.progressBars.map(pb => `
+          <div class="progress-bar-container">
+            <div class="progress-label"><span>${pb.label}</span><span>${pb.value}%</span></div>
+            <div class="progress-track"><div class="progress-fill" data-width="${pb.value}"></div></div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  // ── Why Choose Us + Appointment ────────────────────────────
+  document.getElementById('appointment-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div class="animate-left">
+        <span class="before-title">${SITE.whyChooseUs.beforeTitle}</span>
+        <h2 class="text-2xl lg:text-3xl font-bold mb-8 text-white" style="font-family: var(--font-heading);">${SITE.whyChooseUs.title}</h2>
+        ${SITE.whyChooseUs.features.map(f => `
+          <div class="why-choose-feature">
+            <div class="feature-icon" style="background: rgba(57,108,240,0.2);"><i class="fa ${f.icon}" style="color: #6b8ff7;"></i></div>
+            <div>
+              <h3 class="text-white">${f.title}</h3>
+              <p style="color: #aab;">${f.text}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="appointment-form-wrap animate-right">
+        <h3>${SITE.appointment.title}</h3>
+        <form class="contact-form" action="https://formsubmit.co/sakshidentalclinic16@gmail.com" method="POST">
+          <select name="Department" required>${SITE.appointment.departments.map(d => `<option value="${d}">${d}</option>`).join('')}</select>
+          <select name="Doctor" required>${SITE.appointment.doctors.map(d => `<option value="${d}">${d}</option>`).join('')}</select>
+          <input type="text" name="PatientName" placeholder="Patient Name *" required>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" name="Phone" placeholder="Phone *" required>
+            <input type="email" name="Email" placeholder="E-mail*" required>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="date" name="Date" required>
+            <input type="text" name="Time" placeholder="Time*">
+          </div>
+          <textarea name="Note" placeholder="Type Appointment Note"></textarea>
+          <button type="submit" class="submit-btn">Make an Appointment</button>
+        </form>
+      </div>
+    </div>
+  `;
+
+  // ── About Doctor Section ───────────────────────────────────
+  document.getElementById('about-doctor-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="text-center animate-on-scroll">
+        <div class="doctor-card">
+          <img src="${SITE.aboutDoctor.image}" alt="${SITE.aboutDoctor.name}" class="mx-auto" style="max-width: 268px;">
+          <h3>${SITE.aboutDoctor.name}</h3>
+          <p>${SITE.aboutDoctor.designation}</p>
+          <div class="doctor-social mt-4">
+            <a href="${SITE.social.facebook}" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="${SITE.social.instagram}" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="${SITE.social.twitter}" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="${SITE.social.linkedin}" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            <a href="${SITE.social.youtube}" target="_blank"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="animate-left">
+        <h1 style="font-family: var(--font-heading); font-size: 32px;">${SITE.aboutDoctor.title}</h1>
+        <p class="mt-4 text-gray-600 leading-relaxed" style="text-align: justify; white-space: pre-line;">${SITE.aboutDoctor.paragraph}</p>
+        <a href="${SITE.aboutDoctor.btnLink}" class="btn-primary mt-6 inline-block">${SITE.aboutDoctor.btnText}</a>
+      </div>
+    </div>
+  `;
+
+  // ── CTA Banner ─────────────────────────────────────────────
+  document.getElementById('cta-banner').innerHTML = `
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="cta-subtitle">${SITE.ctaBanner.subtitle}</p>
+      <h2>${SITE.ctaBanner.title}</h2>
+      <a href="${SITE.ctaBanner.btnLink}" class="cta-btn">${SITE.ctaBanner.btnText}</a>
+    </div>
+  `;
+
+  // ── Working Process ────────────────────────────────────────
+  document.getElementById('working-process-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="section-heading">
+        <h2>${SITE.workingProcess.title}</h2>
+        <p class="subtitle mt-4">${SITE.workingProcess.subtitle}</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        ${SITE.workingProcess.steps.map(s => `
+          <div class="process-card animate-on-scroll">
+            <img src="${s.image}" alt="${s.title}" class="process-img">
+            <h3>${s.title}</h3>
+            <p>${s.text}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  // ── Testimonials ───────────────────────────────────────────
+  let testiIdx = 0;
+  const renderTestimonial = () => {
+    const t = SITE.testimonials[testiIdx];
+    return `
+      <div class="max-w-4xl mx-auto px-4">
+        <div class="testimonial-card">
+          <img src="${t.image}" alt="${t.name}" class="testimonial-img">
+          <p>${t.text}</p>
+          <div class="testimonial-name">${t.name}</div>
+          <div class="testimonial-role">${t.role}</div>
+        </div>
+        <div class="testimonial-nav">
+          <button onclick="changeTestimonial(-1)"><i class="fa fa-angle-left"></i></button>
+          <button onclick="changeTestimonial(1)"><i class="fa fa-angle-right"></i></button>
+        </div>
+      </div>
+    `;
+  };
+  document.getElementById('testimonials-section').innerHTML = renderTestimonial();
+
+  window.changeTestimonial = (dir) => {
+    testiIdx = (testiIdx + dir + SITE.testimonials.length) % SITE.testimonials.length;
+    document.getElementById('testimonials-section').innerHTML = renderTestimonial();
+  };
+  setInterval(() => window.changeTestimonial(1), 5000);
+
+  // ── Stats Section ──────────────────────────────────────────
+  document.getElementById('stats-section').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6">
+      ${SITE.stats.map(s => `
+        <div class="stat-item animate-on-scroll">
+          <img src="${s.icon}" alt="${s.label}">
+          <div class="stat-number" data-count="${s.value}">0</div>
+          <p>${s.label}</p>
+        </div>
+      `).join('')}
+    </div>
+  `;
+
+  // ── Footer ─────────────────────────────────────────────────
+  renderFooter();
+
+  // ── Scroll animations ──────────────────────────────────────
+  initScrollAnimations();
+  initCounters();
+  initProgressBars();
+  initScrollToTop();
+});
+
+// ── Footer Render (shared) ───────────────────────────────────
+function renderFooter() {
+  document.getElementById('site-footer').innerHTML = `
+    <!-- Newsletter Bar -->
+    <div class="footer-newsletter">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        <div class="footer-social-bar">
+          <span>Follow Us</span>
+          <a href="${SITE.social.facebook}" target="_blank"><i class="fa fa-facebook-f"></i></a>
+          <a href="${SITE.social.twitter}" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="${SITE.social.youtube}" target="_blank"><i class="fa fa-youtube"></i></a>
+          <a href="${SITE.social.instagram}" target="_blank"><i class="fa fa-instagram"></i></a>
+        </div>
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-4">
+          <h4 class="newsletter-title whitespace-nowrap">${SITE.footer.newsletter.title}</h4>
+          <div class="newsletter-form w-full">
+            <input type="email" placeholder="${SITE.footer.newsletter.placeholder}">
+            <button class="subscribe-btn">${SITE.footer.newsletter.btnText}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Top -->
+    <div class="footer-top">
+      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- About Widget -->
+        <div class="footer-widget">
+          <div class="mb-4"><a href="index.html"><img src="${SITE.footer.logo}" alt="Logo" style="max-width: 200px;"></a></div>
+          <p>${SITE.footer.about}</p>
+          <ul class="contact-info mt-4" style="list-style:none; padding:0;">
+            <li style="padding-left:30px; position:relative;"><i class="fas fa-map-marker-alt" style="position:absolute; left:0; top:8px; color:var(--secondary);"></i> ${SITE.meta.address}</li>
+            <li style="padding-left:30px; position:relative;"><i class="fas fa-phone" style="position:absolute; left:0; top:8px; color:var(--secondary);"></i> <a href="tel:${SITE.meta.phone}">${SITE.meta.phone}</a></li>
+            <li style="padding-left:30px; position:relative;"><i class="far fa-envelope" style="position:absolute; left:0; top:8px; color:var(--secondary);"></i> <a href="mailto:${SITE.meta.email}">${SITE.meta.email}</a></li>
+          </ul>
+        </div>
+
+        <!-- Services Widget -->
+        <div class="footer-widget">
+          <h3>Services</h3>
+          <ul>
+            ${SITE.footer.services.map(s => `<li><a href="${s.link}">${s.label}</a></li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Quick Links Widget -->
+        <div class="footer-widget">
+          <h3>Quick Links</h3>
+          <ul>
+            ${SITE.footer.quickLinks.map(l => `<li><a href="${l.link}">${l.label}</a></li>`).join('')}
+          </ul>
+        </div>
+
+        <!-- Opening Hours Widget -->
+        <div class="footer-widget">
+          <h3>Opening Hours</h3>
+          <ul class="opening-hours">
+            ${SITE.footer.openingHours.map(h => `
+              <li><span>${h.day}</span><span class="${h.closed ? 'closed' : ''}">${h.time}</span></li>
+            `).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="max-w-7xl mx-auto px-4">${SITE.footer.copyright}</div>
+    </div>
+  `;
+}
+
+// ── Scroll Animations ────────────────────────────────────────
+function initScrollAnimations() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.animate-on-scroll, .animate-left, .animate-right').forEach(el => {
+    observer.observe(el);
+  });
+}
+
+// ── Counter Animation ────────────────────────────────────────
+function initCounters() {
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count);
+        let current = 0;
+        const increment = target / 60;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = Math.floor(current);
+        }, 30);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+}
+
+// ── Progress Bar Animation ───────────────────────────────────
+function initProgressBars() {
+  const pbObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const fills = entry.target.querySelectorAll('.progress-fill');
+        fills.forEach(fill => {
+          fill.style.width = fill.dataset.width + '%';
+        });
+        pbObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('#trusted-experts-section').forEach(el => pbObserver.observe(el));
+}
+
+// ── Scroll To Top ────────────────────────────────────────────
+function initScrollToTop() {
+  const btn = document.getElementById('scrollToTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+  btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+</script>
+
+</body>
+</html>

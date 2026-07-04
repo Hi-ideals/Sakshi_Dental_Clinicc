@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dental services at Sakshi Super Speciality Dental Clinic Bidar - Root Canal, Crowns, Implants, Laser Dentistry and more.">
+  <title>Services - Sakshi Super Speciality Dental Clinic Bidar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js"></script>
+  <script src="shared.js"></script>
+  <link rel="icon" href="Images/Home/Screenshot 2026-07-04 125533.png" type="image/png">
+</head>
+<body>
+<div id="preloader"><div class="preloader-spinner"></div></div>
+<div class="top-bar" id="top-bar"></div>
+<header class="site-header" id="site-header"></header>
+<section class="inner-banner" id="inner-banner"></section>
+
+<section class="py-16 lg:py-20" id="services-grid"></section>
+
+<!-- CTA -->
+<section class="cta-banner" id="cta-banner"></section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<button class="scroll-to-top" id="scrollToTop"><i class="fa fa-angle-double-up"></i></button>
+<a href="https://wa.me/919483615068" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('services.html');
+
+  document.getElementById('services-grid').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="section-heading mb-12">
+        <h2>${SITE.servicesPage.bannerTitle}</h2>
+        <p class="subtitle mt-4">Departments</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        ${SITE.servicesPage.items.map(s => `
+          <div class="service-card animate-on-scroll">
+            <img src="${s.image}" alt="${s.title}">
+            <div class="card-body">
+              <h3><a href="${s.link}">${s.title}</a></h3>
+              <p>${s.description}</p>
+              <a href="${s.link}" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+
+  document.getElementById('cta-banner').innerHTML = `
+    <div class="max-w-5xl mx-auto px-4">
+      <p class="cta-subtitle">${SITE.ctaBanner.subtitle}</p>
+      <h2>${SITE.ctaBanner.title}</h2>
+      <a href="${SITE.ctaBanner.btnLink}" class="cta-btn">${SITE.ctaBanner.btnText}</a>
+    </div>`;
+
+  initScrollAnimations();
+});
+</script>
+</body>
+</html>

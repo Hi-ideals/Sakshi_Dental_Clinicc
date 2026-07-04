@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Patient testimonials for Sakshi Super Speciality Dental Clinic Bidar.">
+  <title>Testimonials - Sakshi Super Speciality Dental Clinic Bidar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js"></script>
+  <script src="shared.js"></script>
+  <link rel="icon" href="Images/Home/Screenshot 2026-07-04 125533.png" type="image/png">
+</head>
+<body>
+<div id="preloader"><div class="preloader-spinner"></div></div>
+<div class="top-bar" id="top-bar"></div>
+<header class="site-header" id="site-header"></header>
+<section class="inner-banner" id="inner-banner"></section>
+
+<!-- All Testimonials Grid -->
+<section class="py-16 lg:py-20" id="testimonials-grid"></section>
+
+<footer class="site-footer" id="site-footer"></footer>
+<button class="scroll-to-top" id="scrollToTop"><i class="fa fa-angle-double-up"></i></button>
+<a href="https://wa.me/919483615068" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initPage('testimonials.html');
+
+  document.getElementById('testimonials-grid').innerHTML = `
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="section-heading mb-12">
+        <h2>What Our Patients Say</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        ${SITE.testimonials.map(t => `
+          <div class="bg-white rounded-lg shadow-lg p-8 text-center animate-on-scroll" style="transition: all 0.3s;">
+            <img src="${t.image}" alt="${t.name}" class="w-20 h-20 rounded-full object-cover mx-auto mb-4 border-3" style="border: 3px solid var(--primary);">
+            <p class="text-gray-600 italic mb-4 text-sm leading-relaxed">${t.text}</p>
+            <h4 class="font-bold text-lg" style="font-family: var(--font-heading); color: var(--dark);">${t.name}</h4>
+            <p class="text-sm" style="color: var(--primary);">${t.role}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+
+  initScrollAnimations();
+});
+</script>
+</body>
+</html>
