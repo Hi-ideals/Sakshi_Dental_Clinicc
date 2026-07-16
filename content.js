@@ -346,6 +346,22 @@ const SITE = {
     { icon: "Images/Home/c15.png", value: 6930, label: "Happy Patients" },
   ],
 
+  // ── Get In Touch Section (above footer) ────────────────────
+  getInTouch: {
+    beforeTitle: "Contact Us",
+    title: "Get In Touch",
+    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3796.3048115775123!2d77.5182572!3d17.917931600000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcec7e48908e3ed%3A0xfaed1aa873b13df3!2sSakshi%20Super%20Specialty%20Dental%20Clinic!5e0!3m2!1sen!2sin!4v1783147801404!5m2!1sen!2sin",
+    cards: [
+      { icon: "fas fa-phone-alt", label: "Phone", value: "+91 9483615068", href: "tel:+919483615068" },
+      { icon: "far fa-envelope", label: "Email", value: "sakshidentalclinic16@gmail.com", href: "mailto:sakshidentalclinic16@gmail.com" },
+      { icon: "fas fa-map-marker-alt", label: "Address", value: "Heeralal Pannalal School opp. Khb Colony, Nawadgeri, Bidar, Karnataka 585401" },
+    ],
+    workingHours: [
+      { day: "Monday – Friday", time: "09:00 AM – 10:00 PM" },
+      { day: "Saturday – Sunday", time: "Closed" },
+    ],
+  },
+
   // ── Footer ─────────────────────────────────────────────────
   footer: {
     logo: "Images/Home/sakshi-logo1-1.png",
